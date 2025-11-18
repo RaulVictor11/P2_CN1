@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro de Alunos</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container">
+        <h2>Cadastro de Alunos</h2>
+
+        <form id="formAluno" enctype="multipart/form-data">
+            <div class="input-group">
+                <label>Nome Completo</label>
+                <input type="text" name="nome_completo" required maxlength="150" />
+            </div>
+
+            <div class="input-group">
+                <label>Usuário de Acesso</label>
+                <input type="text" name="usuario_acesso" required maxlength="50" />
+            </div>
+
+            <div class="input-group">
+                <label>Senha</label>
+                <input type="password" name="senha" required />
+            </div>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" name="email_aluno" required maxlength="120" />
+            </div>
+
+            <div class="input-group">
+                <label>Observação</label>
+                <textarea name="observacao" maxlength="300"></textarea>
+            </div>
+
+            <div class="input-group">
+                <label>Foto (opcional)</label>
+                <input type="file" name="foto" accept="image/*" />
+            </div>
+
+            <button type="submit" class="btn">Cadastrar</button>
+        </form>
+
+        <p id="msg"></p>
+    </div>
+
+    <script>
+        document.getElementById("formAluno").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+
+            const response = await fetch("http://localhost:3000/api/alunos", {
+                method: "POST",
+                body: formData,
+            });
+
+            const result = await response.json();
+            const msg = document.getElementById("msg");
+            msg.textContent = result.mensagem || result.erro;
+            msg.className = result.mensagem ? "success" : "error";
+        });
+    </script>
+</body>
+</html>
